@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imba Share</title>
+  <meta name="description" content="Обмен сообщениями любой длины и файлами любого размера напрямую между браузерами">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✉️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Экран входа -->
+  <section id="lobby" class="lobby">
+    <div class="card">
+      <h1>Imba Share</h1>
+      <p class="muted">Текст любой длины и файлы любого размера — напрямую между браузерами, без сервера и регистрации.</p>
+
+      <label for="name">Ваше имя</label>
+      <input id="name" maxlength="32" placeholder="Например, Саша" autocomplete="off">
+
+      <button id="createBtn" class="primary">Создать комнату</button>
+
+      <div class="divider"><span>или</span></div>
+
+      <label for="code">Код комнаты</label>
+      <div class="row">
+        <input id="code" placeholder="abc123" autocomplete="off" spellcheck="false">
+        <button id="joinBtn">Войти</button>
+      </div>
+
+      <p id="lobbyStatus" class="status"></p>
+    </div>
+  </section>
+
+  <!-- Экран чата -->
+  <section id="chat" class="chat hidden">
+    <header class="topbar">
+      <div class="room">
+        <span class="muted">Комната</span>
+        <strong id="roomCode"></strong>
+        <button id="copyLink" class="small" title="Скопировать ссылку-приглашение">Ссылка</button>
+      </div>
+      <div class="peers" id="peers" title="Участники"></div>
+      <button id="leaveBtn" class="small ghost">Выйти</button>
+    </header>
+
+    <main id="messages" class="messages"></main>
+
+    <footer class="composer">
+      <label class="attach" title="Прикрепить файлы">
+        <input id="fileInput" type="file" multiple hidden>
+        📎
+      </label>
+      <textarea id="text" rows="1" placeholder="Сообщение… (Enter — отправить, Shift+Enter — новая строка)"></textarea>
+      <button id="sendBtn" class="primary">Отправить</button>
+    </footer>
+
+    <div id="dropzone" class="dropzone hidden">Отпустите файлы, чтобы отправить</div>
+  </section>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
